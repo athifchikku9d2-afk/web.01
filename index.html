@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MICHAEL KORS — The Signature Collection | Time. Redefined.</title>
+  <meta name="description" content="Discover the Michael Kors Signature Collection. Experience the Bradshaw Two-Tone Chronograph through an interactive scroll-controlled exploded timepiece journey." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Top Announcement Bar (Matching Reference Header Architecture) -->
+  <div class="announcement-bar" role="region" aria-label="Collection Notice">
+    <span>COMPLIMENTARY WORLDWIDE SHIPPING &nbsp;·&nbsp; THE SIGNATURE COLLECTION</span>
+  </div>
+
+  <!-- 09. Navigation Menu -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#home" class="brand-wordmark" aria-label="Michael Kors Home">
+        MICHAEL KORS
+      </a>
+
+      <nav class="primary-nav" aria-label="Main Navigation">
+        <a href="#home" class="nav-link is-active">HOME</a>
+        <a href="#collection" class="nav-link">COLLECTION</a>
+        <a href="#our-story" class="nav-link">OUR STORY</a>
+        <a href="#contact" class="nav-link">CONTACT</a>
+      </nav>
+
+      <div class="header-utilities">
+        <button class="icon-btn" id="searchToggleBtn" type="button" aria-label="Search timepieces" title="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="wishlistBtn" type="button" aria-label="Saved timepieces" title="Saved">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21l-7-4.5L5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+          </svg>
+          <span class="icon-badge is-hidden" id="wishlistCount">0</span>
+        </button>
+        <button class="icon-btn" id="bagToggleBtn" type="button" aria-label="Shopping Bag" title="Bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 7h12l1 13H5L6 7z" />
+            <path d="M9 7V6a3 3 0 0 1 6 0v1" />
+          </svg>
+          <span class="icon-badge is-hidden" id="bagCount">0</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-panel" id="mobileNavPanel" hidden>
+      <a href="#home" class="mobile-nav-link">HOME</a>
+      <a href="#collection" class="mobile-nav-link">COLLECTION</a>
+      <a href="#our-story" class="mobile-nav-link">OUR STORY</a>
+      <a href="#contact" class="mobile-nav-link">CONTACT</a>
+    </div>
+  </header>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay" hidden>
+    <div class="search-overlay-inner">
+      <label for="collectionSearchInput" class="sr-only">Search watches</label>
+      <input id="collectionSearchInput" type="search" placeholder="Search Bradshaw, Rhys, Maritime, Everest..." autocomplete="off" />
+      <button type="button" class="search-close-btn" id="searchCloseBtn" aria-label="Close search">&times;</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <main>
+    <!-- ===================================================================
+         SCROLL-CONTROLLED WATCH ANIMATION STAGE (Sections 01 – 05)
+         238 frames controlled smoothly by mouse scroll & wheel
+         =================================================================== -->
+    <section class="scroll-theater" id="home" aria-label="Bradshaw Two-Tone Chronograph Interactive Showcase">
+      <div class="sticky-stage" id="stickyStage">
+        <canvas id="watchCanvas" class="watch-canvas" aria-label="3D Exploded view animation of Michael Kors Bradshaw Two-Tone Chronograph"></canvas>
+
+        <!-- Atmospheric obsidian & champagne lighting vignettes -->
+        <div class="stage-scrim-left" aria-hidden="true"></div>
+        <div class="stage-scrim-edges" aria-hidden="true"></div>
+
+        <!-- Subtle frame preload status (only visible briefly if frames are still buffering) -->
+        <div class="preload-pill" id="preloadPill" aria-hidden="true">
+          <span class="preload-dot"></span>
+          <span id="preloadText">CALIBRATING TIMEPIECE</span>
+        </div>
+
+        <!-- 01. Hero Section Overlay -->
+        <div class="story-layer is-visible" data-step="0" id="chapterHero">
+          <div class="story-content hero-content">
+            <p class="eyebrow">MICHAEL KORS &nbsp;·&nbsp; THE SIGNATURE COLLECTION</p>
+            <h1 class="hero-title">Time. Redefined.</h1>
+            <p class="model-tag">BRADSHAW TWO-TONE CHRONOGRAPH</p>
+            <p class="story-body">
+              An expression of confidence. A balance of bold design and timeless sophistication. Discover a timepiece that makes every moment a statement.
+            </p>
+            <div class="story-actions">
+              <button type="button" class="btn-primary" id="exploreDetailsBtn">Explore the Details</button>
+            </div>
+          </div>
+
+          <div class="scroll-cue" id="scrollCue">
+            <span class="scroll-cue-text">Scroll to Discover</span>
+            <span class="scroll-cue-line">
+              <span class="scroll-cue-runner"></span>
+            </span>
+          </div>
+        </div>
+
+        <!-- 02. Exploded View Section Overlay -->
+        <div class="story-layer" data-step="1" id="chapterExploded">
+          <div class="story-content chapter-left">
+            <span class="chapter-index">02 &nbsp;/&nbsp; ARCHITECTURE</span>
+            <h2 class="section-heading">Beyond the Surface.</h2>
+            <p class="story-body">
+              True sophistication lives in the details. Discover the elements that bring distinctive design and everyday functionality together.
+            </p>
+            <ul class="spec-pills">
+              <li>Sapphire-Coated Crystal</li>
+              <li>Precision Chronograph Calibre</li>
+              <li>Sculpted Case Architecture</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 03. Dial Reveal Section Overlay -->
+        <div class="story-layer" data-step="2" id="chapterDial">
+          <div class="story-content chapter-left">
+            <span class="chapter-index">03 &nbsp;/&nbsp; DIAL CRAFT</span>
+            <h2 class="section-heading">Depth in Every Detail.</h2>
+            <p class="story-body">
+              A midnight-blue dial. Refined Roman numerals. Striking golden accents. A composition designed to command attention.
+            </p>
+            <ul class="spec-pills">
+              <li>Sunray Midnight-Blue Dial</li>
+              <li>Applied Gold Roman Numerals</li>
+              <li>Triple Sub-Dial Layout</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 04. Metallic Finish Section Overlay -->
+        <div class="story-layer" data-step="3" id="chapterMetallic">
+          <div class="story-content chapter-bottom-left">
+            <span class="chapter-index">04 &nbsp;/&nbsp; METALLIC HARMONY</span>
+            <h2 class="section-heading">Two Tones. One Identity.</h2>
+            <p class="story-body">
+              The warmth of gold meets the understated brilliance of silver. A timeless contrast with an unmistakably modern character.
+            </p>
+            <ul class="spec-pills">
+              <li>Champagne Gold Bezel &amp; Center Links</li>
+              <li>Brushed Stainless Steel Case</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 05. Watch Reassembly Section Overlay -->
+        <div class="story-layer" data-step="4" id="chapterReassembly">
+          <div class="story-content chapter-left">
+            <span class="chapter-index">05 &nbsp;/&nbsp; UNIFIED FORM</span>
+            <h2 class="section-heading">Every Detail. In Harmony.</h2>
+            <p class="story-body">
+              Distinctive styling. Considered proportions. Effortless sophistication. Every element comes together in a timepiece made to elevate the everyday.
+            </p>
+            <div class="story-actions">
+              <a href="#collection" class="btn-primary">Discover the Collection</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         06. COLLECTION SECTION (Exact Reference Photo Product Grid Design)
+         Adapted to Obsidian Black, Charcoal & Champagne Gold Palette
+         =================================================================== -->
+    <section class="collection-section" id="collection">
+      <div class="container">
+        <div class="collection-header-row">
+          <div class="collection-heading-group">
+            <p class="eyebrow">THE SIGNATURE COLLECTION</p>
+            <h2 class="section-heading">Different Styles. One Signature.</h2>
+            <p class="collection-lead">
+              From striking metallic finishes to contemporary silhouettes, find a timepiece that reflects your individuality.
+            </p>
+          </div>
+
+          <!-- Exact Reference Controls: View all + Prev/Next Arrows -->
+          <div class="collection-controls">
+            <div class="filter-tabs" role="tablist" aria-label="Filter collection">
+              <button class="filter-tab is-active" data-filter="all" type="button" role="tab" aria-selected="true">All</button>
+              <button class="filter-tab" data-filter="two-tone" type="button" role="tab" aria-selected="false">Two-Tone</button>
+              <button class="filter-tab" data-filter="gold" type="button" role="tab" aria-selected="false">Gold</button>
+              <button class="filter-tab" data-filter="sport" type="button" role="tab" aria-selected="false">Sport</button>
+            </div>
+            <div class="carousel-nav">
+              <button class="view-all-link" id="viewAllBtn" type="button">View all</button>
+              <button class="arrow-btn" id="prevSlideBtn" type="button" aria-label="Previous timepiece">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+              <button class="arrow-btn" id="nextSlideBtn" type="button" aria-label="Next timepiece">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Column Product Grid Matching Reference Card Design -->
+        <div class="product-grid" id="productGrid">
+          <!-- Product 1: Bradshaw Two-Tone Chronograph -->
+          <article class="product-card" data-id="bradshaw" data-category="two-tone">
+            <div class="product-media-box" data-open-modal="bradshaw">
+              <span class="product-badge">Signature</span>
+              <button class="card-save-btn" type="button" data-save="bradshaw" aria-label="Save Michael Kors Bradshaw Two-Tone Chronograph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M19 21l-7-4.5L5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                </svg>
+              </button>
+              <img
+                src="assets/products/bradshaw-two-tone.jpg"
+                alt="Michael Kors Bradshaw Two-Tone Chronograph with midnight-blue dial and gold-silver bracelet"
+                class="product-img product-img--cover"
+                loading="lazy"
+              />
+              <div class="media-vignette" aria-hidden="true"></div>
+              <span class="quick-view-hint">Quick View</span>
+            </div>
+            <div class="product-meta-row">
+              <div class="product-info">
+                <h3 class="product-name">MICHAEL KORS BRADSHAW TWO-TONE CHRONOGRAPH</h3>
+                <p class="product-desc">Timeless sophistication. An elegant combination of gold, silver and midnight blue.</p>
+                <span class="product-finish">Two-Tone Steel &middot; Midnight-Blue Dial</span>
+              </div>
+              <button class="card-bag-btn" type="button" data-add-bag="bradshaw" aria-label="Add Bradshaw Two-Tone Chronograph to bag" title="Add to Bag">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 7h12l1 13H5L6 7z" />
+                  <path d="M9 7V6a3 3 0 0 1 6 0v1" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 2: Rhys Gold-Tone Chronograph (from products/collection_mens_watches_mk.webp) -->
+          <article class="product-card" data-id="rhys" data-category="gold">
+            <div class="product-media-box" data-open-modal="rhys">
+              <span class="product-badge">New</span>
+              <button class="card-save-btn" type="button" data-save="rhys" aria-label="Save Michael Kors Rhys Gold-Tone Chronograph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M19 21l-7-4.5L5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                </svg>
+              </button>
+              <img
+                src="products/collection_mens_watches_mk.webp"
+                alt="Michael Kors Rhys Gold-Tone Chronograph with architectural square case and textured black dial"
+                class="product-img product-img--cover"
+                loading="lazy"
+              />
+              <div class="media-vignette" aria-hidden="true"></div>
+              <span class="quick-view-hint">Quick View</span>
+            </div>
+            <div class="product-meta-row">
+              <div class="product-info">
+                <h3 class="product-name">MICHAEL KORS RHYS GOLD-TONE CHRONOGRAPH</h3>
+                <p class="product-desc">Architectural elegance. Bold geometry meets golden sophistication.</p>
+                <span class="product-finish">Gold-Tone Steel &middot; Noir Dial</span>
+              </div>
+              <button class="card-bag-btn" type="button" data-add-bag="rhys" aria-label="Add Rhys Gold-Tone Chronograph to bag" title="Add to Bag">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 7h12l1 13H5L6 7z" />
+                  <path d="M9 7V6a3 3 0 0 1 6 0v1" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 3: Maritime Chronograph (from products/images (2).jpg -> cutout) -->
+          <article class="product-card" data-id="maritime" data-category="sport">
+            <div class="product-media-box product-media-box--studio-navy" data-open-modal="maritime">
+              <span class="product-badge">New</span>
+              <button class="card-save-btn" type="button" data-save="maritime" aria-label="Save Michael Kors Maritime Chronograph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M19 21l-7-4.5L5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                </svg>
+              </button>
+              <img
+                src="assets/products/maritime-chronograph.png"
+                alt="Michael Kors Maritime Chronograph with brushed silver bezel, navy strap and rose-gold accents"
+                class="product-img product-img--contain"
+                loading="lazy"
+              />
+              <span class="quick-view-hint">Quick View</span>
+            </div>
+            <div class="product-meta-row">
+              <div class="product-info">
+                <h3 class="product-name">MICHAEL KORS MARITIME CHRONOGRAPH</h3>
+                <p class="product-desc">Modern versatility. Sport-inspired design with a refined finish.</p>
+                <span class="product-finish">Silver-Tone Steel &middot; Navy Silicone Strap</span>
+              </div>
+              <button class="card-bag-btn" type="button" data-add-bag="maritime" aria-label="Add Maritime Chronograph to bag" title="Add to Bag">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 7h12l1 13H5L6 7z" />
+                  <path d="M9 7V6a3 3 0 0 1 6 0v1" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Product 4: Everest Gold & Black (from products/Pwjc62tP_9ec3c6d1da154a9ca6edfe404070c567.jpg -> cutout) -->
+          <article class="product-card" data-id="everest" data-category="gold two-tone">
+            <div class="product-media-box product-media-box--studio-gold" data-open-modal="everest">
+              <span class="product-badge">Signature</span>
+              <button class="card-save-btn" type="button" data-save="everest" aria-label="Save Michael Kors Everest Gold & Black">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M19 21l-7-4.5L5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                </svg>
+              </button>
+              <img
+                src="assets/products/everest-gold-black.png"
+                alt="Michael Kors Everest Gold and Black Chronograph with faceted bezel and two-tone black link bracelet"
+                class="product-img product-img--contain"
+                loading="lazy"
+              />
+              <span class="quick-view-hint">Quick View</span>
+            </div>
+            <div class="product-meta-row">
+              <div class="product-info">
+                <h3 class="product-name">MICHAEL KORS EVEREST GOLD &amp; BLACK</h3>
+                <p class="product-desc">Unmistakable presence. Commanding contrast. Confident character.</p>
+                <span class="product-finish">Gold &amp; Matte Black &middot; Faceted Bezel</span>
+              </div>
+              <button class="card-bag-btn" type="button" data-add-bag="everest" aria-label="Add Everest Gold and Black to bag" title="Add to Bag">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 7h12l1 13H5L6 7z" />
+                  <path d="M9 7V6a3 3 0 0 1 6 0v1" />
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="collection-bottom-cta">
+          <button type="button" class="btn-outline" id="exploreCollectionBtn">Explore Collection</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         07. ABOUT THE BRAND (Editorial Split Layout Inspired by Reference)
+         =================================================================== -->
+    <section class="brand-story-section" id="our-story">
+      <div class="container">
+        <div class="editorial-split">
+          <div class="editorial-story-card">
+            <p class="eyebrow">OUR HERITAGE &nbsp;·&nbsp; EST. 1981</p>
+            <h2 class="section-heading">A Legacy of Modern Glamour.</h2>
+            <div class="editorial-divider" aria-hidden="true"></div>
+            <p class="editorial-paragraph">
+              Founded in 1981, Michael Kors embodies a distinctive vision of American luxury, bringing together contemporary design, cosmopolitan sophistication and effortless style.
+            </p>
+            <p class="editorial-paragraph">
+              Inspired by a life in motion, Michael Kors timepieces are expressions of individuality, confidence and modern elegance.
+            </p>
+            <p class="editorial-quote">More than a timepiece. A reflection of who you are.</p>
+            <div class="editorial-pillars">
+              <div class="pillar">
+                <span class="pillar-value">1981</span>
+                <span class="pillar-label">Founded in New York</span>
+              </div>
+              <div class="pillar">
+                <span class="pillar-value">42 mm</span>
+                <span class="pillar-label">Signature Case Proportions</span>
+              </div>
+              <div class="pillar">
+                <span class="pillar-value">2-Tone</span>
+                <span class="pillar-label">Gold &amp; Silver Craft</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="editorial-visual-stack">
+            <div class="editorial-visual-main">
+              <img
+                src="Watch_commercial_exploded_view_t_40d928cb_1080p-ezgif-split/ezgif-frame-210.jpg"
+                alt="Exploded chronograph movement craftsmanship of Michael Kors Bradshaw"
+                loading="lazy"
+              />
+              <div class="editorial-visual-overlay">
+                <span class="visual-caption-eyebrow">CHRONOGRAPH ARCHITECTURE</span>
+                <p class="visual-caption-title">Engineered for Precision &amp; Presence</p>
+                <a href="#home" class="visual-link">Replay Exploded View &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         08. FINAL CTA SECTION
+         =================================================================== -->
+    <section class="final-cta-section" id="contact">
+      <div class="final-cta-backdrop" aria-hidden="true"></div>
+      <div class="container final-cta-inner">
+        <p class="eyebrow">THE SIGNATURE EXPERIENCE</p>
+        <h2 class="final-cta-heading">Make Every Moment a Statement.</h2>
+        <p class="final-cta-body">
+          Luxury is not simply measured in time. It is defined by how you wear it.
+        </p>
+        <p class="final-cta-sub">Discover the timepiece that defines your style.</p>
+        <div class="final-cta-actions">
+          <a href="#collection" class="btn-primary">Explore the Collection</a>
+          <button type="button" class="btn-ghost" id="conciergeBtn">Book a Private Viewing</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editorial Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-wordmark">MICHAEL KORS</span>
+        <p class="footer-tagline">Time. Redefined. Crafted for modern luxury and effortless presence.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="#home">HOME</a>
+        <a href="#collection">COLLECTION</a>
+        <a href="#our-story">OUR STORY</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+
+      <div class="footer-note">
+        <p>Model collection titles are curated based on visually similar designs. Verify exact reference numbers prior to official publication. Original editorial presentation.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Quick-View Modal -->
+  <div class="modal-backdrop" id="productModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close product details">&times;</button>
+      <div class="modal-grid">
+        <div class="modal-media" id="modalMediaBox">
+          <img id="modalImg" src="" alt="" />
+        </div>
+        <div class="modal-body">
+          <span class="eyebrow" id="modalBadge">THE SIGNATURE COLLECTION</span>
+          <h3 class="modal-title" id="modalTitle"></h3>
+          <p class="modal-desc" id="modalDesc"></p>
+          <dl class="modal-specs" id="modalSpecs"></dl>
+          <div class="modal-actions">
+            <button type="button" class="btn-primary" id="modalAddBagBtn">Add to Bag</button>
+            <button type="button" class="btn-outline" id="modalSaveBtn">Save Piece</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Selection Bag Drawer -->
+  <aside class="bag-drawer" id="bagDrawer" hidden aria-label="Selected Timepieces Bag">
+    <div class="bag-drawer-header">
+      <div>
+        <p class="eyebrow">PRIVATE SELECTION</p>
+        <h3 class="bag-title">Your Timepieces</h3>
+      </div>
+      <button type="button" class="modal-close" id="bagCloseBtn" aria-label="Close bag">&times;</button>
+    </div>
+    <div class="bag-items" id="bagItems"></div>
+    <div class="bag-footer" id="bagFooter">
+      <p class="bag-note">Complimentary insured worldwide courier delivery &amp; 2-year international warranty.</p>
+      <button type="button" class="btn-primary btn-full" id="requestConciergeBtn">Request Private Consultation</button>
+    </div>
+  </aside>
+  <div class="drawer-scrim" id="drawerScrim" hidden></div>
+
+  <!-- Subtle Notification Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
